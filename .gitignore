@@ -1,0 +1,21 @@
+# Секреты: токен WB живёт только в .env
+.env
+.env.*
+!.env.example
+
+# Логи запросов и состояние сервиса
+logs/
+state/
+
+node_modules/
+*.zip
+
+# Папка обмена: сюда складская программа кладёт stocks.csv. Содержимое в git не храним.
+exchange/*
+!exchange/.gitkeep
+
+# Рабочая папка показа на моке (npm run demo)
+demo-run/
+
+# Служебная папка Claude Code
+.claude/

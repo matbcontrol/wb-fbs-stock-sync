@@ -1,0 +1,20 @@
+{
+  "name": "wb-fbs-stock-sync",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Передача остатков со склада продавца (FBS) на Wildberries из файла выгрузки",
+  "license": "MIT",
+  "author": "matbcontrol",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "once": "node src/main.js --once",
+    "dry-run": "node src/main.js --dry-run",
+    "demo": "node mock/demo.js",
+    "make-demo-data": "node scripts/make-demo-data.js",
+    "test": "node --test --test-reporter=spec"
+  }
+}

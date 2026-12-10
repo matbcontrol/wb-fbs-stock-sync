@@ -1,0 +1,8 @@
+#!/bin/sh
+# Хук перед коммитом:
+#   1) в коммите нет токена WB и секретных файлов;
+#   2) тесты зелёные.
+# Включается один раз: git config core.hooksPath .githooks
+set -e
+node scripts/check-secrets.js
+node --test --test-reporter=spec

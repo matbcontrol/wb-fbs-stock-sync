@@ -1,0 +1,639 @@
+{
+  "note": "Собрано scripts/make-demo-data.js. Руками не править: перезапустить генератор.",
+  "seed": 20260314,
+  "exportAt": "2026-03-14T06:00:00Z",
+  "warehouses": {
+    "main": {
+      "id": 520011,
+      "name": "Центральный",
+      "wbName": "Склад Центральный"
+    },
+    "second": {
+      "id": 520022,
+      "name": "Северный",
+      "wbName": "Склад Северный"
+    },
+    "notServed": "Транзитный"
+  },
+  "files": {
+    "sizes": "demo-sizes.json",
+    "csv": "demo-stocks.csv",
+    "csvByWarehouse": "demo-stocks-by-warehouse.csv",
+    "wbStocksMain": "demo-wb-stocks-main.json",
+    "wbStocksSecond": "demo-wb-stocks-second.json",
+    "orders": "demo-orders.json",
+    "markingCodes": "demo-marking-codes.txt"
+  },
+  "counts": {
+    "cards": 240,
+    "sizes": 823,
+    "rows": 832,
+    "distinctBarcodes": 829,
+    "acceptedBarcodes": 825,
+    "issues": 9,
+    "desired": 809,
+    "zeroInFile": 67,
+    "summedSizes": 9,
+    "skippedSizes": 4,
+    "sizesNotInFile": 10,
+    "unknownBarcodes": 6
+  },
+  "plan": {
+    "toChange": 287,
+    "unchanged": 522,
+    "raised": 147,
+    "lowered": 140,
+    "zeroed": 27,
+    "zeroedFromOne": 14,
+    "withStock": 742,
+    "coveredWithStock": 732
+  },
+  "issues": [
+    {
+      "type": "duplicate_same",
+      "lines": [
+        93,
+        474
+      ],
+      "barcode": "4624924466238",
+      "raws": [
+        "235",
+        "235"
+      ],
+      "action": "collapse"
+    },
+    {
+      "type": "negative",
+      "lines": [
+        103
+      ],
+      "barcode": "4672604231768",
+      "raws": [
+        "-3"
+      ],
+      "action": "zero"
+    },
+    {
+      "type": "invalid_value",
+      "lines": [
+        171
+      ],
+      "barcode": "4636317132859",
+      "raws": [
+        "н/д"
+      ],
+      "action": "skip"
+    },
+    {
+      "type": "duplicate_conflict",
+      "lines": [
+        174,
+        435
+      ],
+      "barcode": "4692669063173",
+      "raws": [
+        "103",
+        "119"
+      ],
+      "action": "min"
+    },
+    {
+      "type": "duplicate_same",
+      "lines": [
+        198,
+        404
+      ],
+      "barcode": "4615680556936",
+      "raws": [
+        "0",
+        "0"
+      ],
+      "action": "collapse"
+    },
+    {
+      "type": "invalid_value",
+      "lines": [
+        218
+      ],
+      "barcode": "4664879677600",
+      "raws": [
+        ""
+      ],
+      "action": "skip"
+    },
+    {
+      "type": "invalid_value",
+      "lines": [
+        302
+      ],
+      "barcode": "4653332765350",
+      "raws": [
+        "н/д"
+      ],
+      "action": "skip"
+    },
+    {
+      "type": "invalid_value",
+      "lines": [
+        351
+      ],
+      "barcode": "4623458122900",
+      "raws": [
+        "12,5"
+      ],
+      "action": "skip"
+    },
+    {
+      "type": "negative",
+      "lines": [
+        778
+      ],
+      "barcode": "4671478371242",
+      "raws": [
+        "-1"
+      ],
+      "action": "zero"
+    }
+  ],
+  "cases": {
+    "twoBarcodesOneZero": {
+      "chrtId": 51002642,
+      "vendorCode": "DM-0139",
+      "techSize": "M",
+      "parts": [
+        106,
+        0
+      ],
+      "amount": 106
+    },
+    "twoBarcodes": {
+      "chrtId": 51003060,
+      "vendorCode": "DM-0163",
+      "techSize": "XL",
+      "parts": [
+        {
+          "barcode": "4644129046226",
+          "amount": 224
+        },
+        {
+          "barcode": "4674009735865",
+          "amount": 82
+        }
+      ],
+      "amount": 306,
+      "wb": 334
+    },
+    "notNumber": {
+      "chrtId": 51000032,
+      "vendorCode": "DM-0002",
+      "techSize": "L",
+      "barcode": "4636317132859",
+      "raw": "н/д",
+      "reason": "не число",
+      "line": 171
+    },
+    "empty": {
+      "chrtId": 51003068,
+      "vendorCode": "DM-0164",
+      "techSize": "S",
+      "barcode": "4664879677600",
+      "raw": "",
+      "reason": "пустое значение",
+      "line": 218
+    },
+    "fractional": {
+      "chrtId": 51003667,
+      "vendorCode": "DM-0193",
+      "techSize": "M",
+      "barcode": "4623458122900",
+      "raw": "12,5",
+      "reason": "дробное значение",
+      "line": 351
+    },
+    "twoBarcodesOneInvalid": {
+      "chrtId": 51003520,
+      "vendorCode": "DM-0185",
+      "techSize": "L",
+      "barcode": "4653332765350",
+      "raw": "н/д",
+      "reason": "не число",
+      "line": 302
+    },
+    "negative": [
+      {
+        "chrtId": 51002959,
+        "vendorCode": "DM-0158",
+        "techSize": "M",
+        "barcode": "4671478371242",
+        "raw": "-1",
+        "wb": 34
+      },
+      {
+        "chrtId": 51004016,
+        "vendorCode": "DM-0212",
+        "techSize": "S",
+        "barcode": "4672604231768",
+        "raw": "-3",
+        "wb": 28
+      }
+    ],
+    "duplicateSame": [
+      {
+        "chrtId": 51000025,
+        "vendorCode": "DM-0002",
+        "techSize": "M",
+        "barcode": "4615680556936",
+        "amount": 0
+      },
+      {
+        "chrtId": 51002774,
+        "vendorCode": "DM-0147",
+        "techSize": "XL",
+        "barcode": "4624924466238",
+        "amount": 235
+      }
+    ],
+    "duplicateConflict": {
+      "chrtId": 51004566,
+      "vendorCode": "DM-0239",
+      "techSize": "L",
+      "barcode": "4692669063173",
+      "values": [
+        103,
+        119
+      ],
+      "amount": 103,
+      "lines": [
+        174,
+        435
+      ],
+      "wb": 110
+    },
+    "lastRow": {
+      "barcode": "4629701364394",
+      "raw": "78",
+      "line": 833
+    },
+    "firstRow": {
+      "barcode": "4693987265560",
+      "raw": "139",
+      "line": 2
+    },
+    "unknownBarcode": {
+      "barcode": "4646700161663",
+      "amount": 45,
+      "line": 340
+    },
+    "skipped": [
+      {
+        "chrtId": 51000032,
+        "vendorCode": "DM-0002",
+        "techSize": "L",
+        "barcode": "4636317132859",
+        "reason": "не число"
+      },
+      {
+        "chrtId": 51003068,
+        "vendorCode": "DM-0164",
+        "techSize": "S",
+        "barcode": "4664879677600",
+        "reason": "пустое значение"
+      },
+      {
+        "chrtId": 51003520,
+        "vendorCode": "DM-0185",
+        "techSize": "L",
+        "barcode": "4653332765350",
+        "reason": "не число"
+      },
+      {
+        "chrtId": 51003667,
+        "vendorCode": "DM-0193",
+        "techSize": "M",
+        "barcode": "4623458122900",
+        "reason": "дробное значение"
+      }
+    ],
+    "notInFileVendorCodes": [
+      "DM-0096",
+      "DM-0121",
+      "DM-0232"
+    ],
+    "notInFileChrtIds": [
+      51001822,
+      51001825,
+      51001829,
+      51001838,
+      51001845,
+      51002309,
+      51002313,
+      51002322,
+      51002330,
+      51004416
+    ]
+  },
+  "byWarehouse": {
+    "rows": 1060,
+    "main": {
+      "rows": 832,
+      "otherWarehouses": [
+        {
+          "name": "Северный",
+          "rows": 225
+        },
+        {
+          "name": "Транзитный",
+          "rows": 2
+        }
+      ]
+    },
+    "second": {
+      "rows": 225,
+      "desired": 225,
+      "toChange": 91,
+      "unchanged": 134,
+      "raised": 47,
+      "lowered": 44,
+      "zeroed": 7,
+      "zeroedFromOne": 0,
+      "otherWarehouses": [
+        {
+          "name": "Центральный",
+          "rows": 832
+        },
+        {
+          "name": "Транзитный",
+          "rows": 2
+        }
+      ]
+    },
+    "rowsWithoutWarehouse": 1
+  },
+  "otherWarehouse": {
+    "zeroInFileStockOnSecond": {
+      "sizes": 25,
+      "units": 2388
+    }
+  },
+  "orders": {
+    "total": 48,
+    "main": {
+      "total": 40,
+      "beforeExport": 13,
+      "afterExport": 27,
+      "cancelled": 3,
+      "unmatched": 1,
+      "counted": 23,
+      "sizes": 20,
+      "notInFile": 1,
+      "deducted": [
+        {
+          "chrtId": 51000306,
+          "vendorCode": "DM-0015",
+          "techSize": "S",
+          "fileAmount": 249,
+          "reserved": 1,
+          "target": 248
+        },
+        {
+          "chrtId": 51000533,
+          "vendorCode": "DM-0028",
+          "techSize": "L",
+          "fileAmount": 97,
+          "reserved": 1,
+          "target": 96
+        },
+        {
+          "chrtId": 51000554,
+          "vendorCode": "DM-0030",
+          "techSize": "M",
+          "fileAmount": 165,
+          "reserved": 1,
+          "target": 164
+        },
+        {
+          "chrtId": 51000562,
+          "vendorCode": "DM-0030",
+          "techSize": "L",
+          "fileAmount": 101,
+          "reserved": 1,
+          "target": 100
+        },
+        {
+          "chrtId": 51000667,
+          "vendorCode": "DM-0035",
+          "techSize": "S",
+          "fileAmount": 31,
+          "reserved": 1,
+          "target": 30
+        },
+        {
+          "chrtId": 51000673,
+          "vendorCode": "DM-0035",
+          "techSize": "M",
+          "fileAmount": 218,
+          "reserved": 1,
+          "target": 217
+        },
+        {
+          "chrtId": 51000791,
+          "vendorCode": "DM-0041",
+          "techSize": "L",
+          "fileAmount": 145,
+          "reserved": 2,
+          "target": 143
+        },
+        {
+          "chrtId": 51000834,
+          "vendorCode": "DM-0044",
+          "techSize": "M",
+          "fileAmount": 118,
+          "reserved": 1,
+          "target": 117
+        },
+        {
+          "chrtId": 51001194,
+          "vendorCode": "DM-0062",
+          "techSize": "M",
+          "fileAmount": 108,
+          "reserved": 2,
+          "target": 106
+        },
+        {
+          "chrtId": 51001482,
+          "vendorCode": "DM-0077",
+          "techSize": "XL",
+          "fileAmount": 130,
+          "reserved": 1,
+          "target": 129
+        },
+        {
+          "chrtId": 51001988,
+          "vendorCode": "DM-0102",
+          "techSize": "XXL",
+          "fileAmount": 222,
+          "reserved": 1,
+          "target": 221
+        },
+        {
+          "chrtId": 51001992,
+          "vendorCode": "DM-0103",
+          "techSize": "XL",
+          "fileAmount": 202,
+          "reserved": 1,
+          "target": 201
+        },
+        {
+          "chrtId": 51002045,
+          "vendorCode": "DM-0105",
+          "techSize": "S",
+          "fileAmount": 1,
+          "reserved": 2,
+          "target": 0
+        },
+        {
+          "chrtId": 51002484,
+          "vendorCode": "DM-0132",
+          "techSize": "XS",
+          "fileAmount": 155,
+          "reserved": 1,
+          "target": 154
+        },
+        {
+          "chrtId": 51002537,
+          "vendorCode": "DM-0134",
+          "techSize": "XS",
+          "fileAmount": 182,
+          "reserved": 1,
+          "target": 181
+        },
+        {
+          "chrtId": 51002705,
+          "vendorCode": "DM-0142",
+          "techSize": "L",
+          "fileAmount": 5,
+          "reserved": 1,
+          "target": 4
+        },
+        {
+          "chrtId": 51003197,
+          "vendorCode": "DM-0170",
+          "techSize": "S",
+          "fileAmount": 85,
+          "reserved": 1,
+          "target": 84
+        },
+        {
+          "chrtId": 51003470,
+          "vendorCode": "DM-0183",
+          "techSize": "XL",
+          "fileAmount": 220,
+          "reserved": 1,
+          "target": 219
+        },
+        {
+          "chrtId": 51003634,
+          "vendorCode": "DM-0192",
+          "techSize": "S",
+          "fileAmount": 71,
+          "reserved": 1,
+          "target": 70
+        }
+      ],
+      "clampedToZero": {
+        "chrtId": 51002045,
+        "vendorCode": "DM-0105",
+        "techSize": "S"
+      },
+      "byBarcodeOnly": {
+        "chrtId": 51002484,
+        "vendorCode": "DM-0132",
+        "techSize": "XS"
+      },
+      "withinLag": {
+        "chrtId": 51003454,
+        "vendorCode": "DM-0183",
+        "techSize": "M",
+        "fileAmount": 199,
+        "secondsBeforeExport": 3
+      },
+      "cancelledOnly": [
+        {
+          "chrtId": 51001782,
+          "vendorCode": "DM-0093",
+          "techSize": "L"
+        },
+        {
+          "chrtId": 51000959,
+          "vendorCode": "DM-0049",
+          "techSize": "L"
+        }
+      ]
+    },
+    "second": {
+      "total": 8,
+      "afterExport": 5,
+      "cancelled": 1,
+      "counted": 4,
+      "sizes": 4,
+      "deducted": [
+        {
+          "chrtId": 51000371,
+          "vendorCode": "DM-0018",
+          "techSize": "S",
+          "fileAmount": 7,
+          "reserved": 1,
+          "target": 6
+        },
+        {
+          "chrtId": 51002088,
+          "vendorCode": "DM-0107",
+          "techSize": "L",
+          "fileAmount": 146,
+          "reserved": 1,
+          "target": 145
+        },
+        {
+          "chrtId": 51002428,
+          "vendorCode": "DM-0127",
+          "techSize": "XL",
+          "fileAmount": 109,
+          "reserved": 1,
+          "target": 108
+        },
+        {
+          "chrtId": 51003593,
+          "vendorCode": "DM-0189",
+          "techSize": "XL",
+          "fileAmount": 128,
+          "reserved": 1,
+          "target": 127
+        }
+      ]
+    }
+  },
+  "marking": {
+    "codes": 3,
+    "orders": [
+      {
+        "id": 7300000238,
+        "article": "DM-0030",
+        "barcode": "4626494060816",
+        "hasCode": true
+      },
+      {
+        "id": 7300000239,
+        "article": "DM-0030",
+        "barcode": "4663071461048",
+        "hasCode": true
+      },
+      {
+        "id": 7300000244,
+        "article": "DM-0170",
+        "barcode": "4617430363788",
+        "hasCode": false
+      }
+    ],
+    "spareCodeBarcode": "4625844408070"
+  }
+}
